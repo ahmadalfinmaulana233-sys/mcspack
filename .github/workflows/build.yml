@@ -20,6 +20,9 @@ jobs:
       - name: Buka zip proyek
         run: unzip -q "$(ls -t *.zip | head -n1)"
 
+      - name: Perbaiki versi yarn
+        run: sed -i 's/^yarn_mappings=.*/yarn_mappings=1.21.11+build.4/' packsmc-search/gradle.properties
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
